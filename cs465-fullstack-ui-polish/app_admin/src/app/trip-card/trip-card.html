@@ -1,0 +1,15 @@
+<td class="align-middle text-center">
+  <img src="assets/images/{{ trip.image }}" alt="Thumbnail" class="img-thumbnail rounded" style="width: 60px; height: 60px; object-fit: cover;" onerror="this.src='assets/images/logo.png'">
+</td>
+<td class="align-middle font-weight-bold">{{ trip.code }}</td>
+<td class="align-middle">{{ trip.name }}</td>
+<td class="align-middle">{{ trip.length }}</td>
+<td class="align-middle">{{ trip.start | date:'mediumDate' }}</td>
+<td class="align-middle">{{ trip.resort }}</td>
+<td class="align-middle text-success font-weight-bold">{{ trip.perPerson | currency:'USD':'symbol' }}</td>
+<td class="align-middle text-center" *ngIf="isLoggedIn()">
+  <div class="btn-group" role="group">
+    <button class="btn btn-outline-primary btn-sm shadow-sm" (click)="editTrip(trip)">&#9998; Edit</button>
+    <button class="btn btn-outline-danger btn-sm shadow-sm" (click)="deleteTrip(trip)">&#10006; Delete</button>
+  </div>
+</td>

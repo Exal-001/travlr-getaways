@@ -1,0 +1,14 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+
+# Logs and OS metadata
+*.log
+npm-debug.log*
+.DS_Store

@@ -1,0 +1,35 @@
+<div class="row justify-content-center mt-5 pt-4">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="text-center mb-4 text-dark font-weight-bold">Admin Login</h3>
+        
+        <form (ngSubmit)="onLoginSubmit()">
+          <div role="alert" *ngIf="formError" class="alert alert-danger shadow-sm">
+            {{ formError }}
+          </div>
+          
+          <div class="form-group mb-3">
+            <label for="name" class="font-weight-bold text-secondary">Name</label>
+            <input type="text" id="name" name="name" class="form-control bg-light" placeholder="Enter Name" [(ngModel)]="credentials.name">
+          </div>
+          
+          <div class="form-group mb-3">
+            <label for="email" class="font-weight-bold text-secondary">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control bg-light" placeholder="Enter email address" [(ngModel)]="credentials.email">
+          </div>
+          
+          <div class="form-group mb-4">
+            <label for="password" class="font-weight-bold text-secondary">Password</label>
+            <input type="password" class="form-control bg-light" id="password" name="password" placeholder="e.g 12+ alphanumerics" [(ngModel)]="credentials.password">
+          </div>
+          
+          <button type="submit" role="button" class="btn btn-primary w-100 font-weight-bold shadow-sm">
+            Sign In!
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

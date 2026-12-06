@@ -1,0 +1,36 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+  <h1 class="h2 text-dark">Manage Trips</h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+    <button class="btn btn-success shadow-sm font-weight-bold" (click)="addTrip()" *ngIf="isLoggedIn()">+ Add New Trip</button>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0" *ngIf="trips.length > 0; else noTrips">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0 align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th class="text-center">Image</th>
+            <th>Trip Code</th>
+            <th>Destination</th>
+            <th>Duration</th>
+            <th>Start Date</th>
+            <th>Resort</th>
+            <th>Price</th>
+            <th *ngIf="isLoggedIn()" class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (trip of trips; track trip.code) {
+            <tr app-trip-card [trip]="trip"></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<ng-template #noTrips>
+  <div class="alert alert-info shadow-sm mt-3">Loading trips or no trips available...</div>
+</ng-template>

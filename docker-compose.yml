@@ -1,0 +1,54 @@
+# Author: Shawn Zellner
+# Date: November 15, 2026
+# Context: CS 499 Capstone
+# Design Intent: Docker Compose setup linking MongoDB, the Express API, and the Angular admin frontend.
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: travlr-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - travlr-network
+
+  backend:
+    build:
+      context: ./cs465-fullstack-ui-polish
+      dockerfile: Dockerfile
+    container_name: travlr-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=mongodb
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in .env before starting Docker Compose}
+    depends_on:
+      - mongodb
+    networks:
+      - travlr-network
+
+  frontend:
+    build:
+      context: ./cs465-fullstack-ui-polish/app_admin
+      dockerfile: Dockerfile
+    container_name: travlr-frontend
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - travlr-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  travlr-network:
+    driver: bridge

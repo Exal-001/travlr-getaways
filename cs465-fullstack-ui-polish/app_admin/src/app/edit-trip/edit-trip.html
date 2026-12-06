@@ -1,0 +1,82 @@
+<div class="row justify-content-center mt-4 mb-5">
+  <div class="col-12 col-md-10 col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4 p-md-5">
+        <h3 class="text-center mb-4 text-dark font-weight-bold">Edit Trip</h3>
+        
+        <form *ngIf="editForm" [formGroup]="editForm" (ngSubmit)="onSubmit()">
+          
+          <div class="row">
+            <div class="col-md-6 form-group mb-3">
+              <label class="font-weight-bold text-secondary">Trip Code</label>
+              <!-- Made readonly so admins don't accidentally break the database reference -->
+              <input type="text" formControlName="code" class="form-control bg-light" readonly>
+            </div>
+
+            <div class="col-md-6 form-group mb-3">
+              <label class="font-weight-bold text-secondary">Destination Name</label>
+              <input type="text" formControlName="name" class="form-control bg-light" [ngClass]="{ 'is-invalid': submitted && f['name'].errors }">
+              <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                <div *ngIf="f['name'].errors?.['required']">Name is required</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 form-group mb-3">
+              <label class="font-weight-bold text-secondary">Duration</label>
+              <input type="text" formControlName="length" class="form-control bg-light" [ngClass]="{ 'is-invalid': submitted && f['length'].errors }">
+              <div *ngIf="submitted && f['length'].errors" class="invalid-feedback">
+                <div *ngIf="f['length'].errors?.['required']">Length is required</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 form-group mb-3">
+              <label class="font-weight-bold text-secondary">Start Date</label>
+              <input type="date" formControlName="start" class="form-control bg-light" [ngClass]="{ 'is-invalid': submitted && f['start'].errors }">
+              <div *ngIf="submitted && f['start'].errors" class="invalid-feedback">
+                <div *ngIf="f['start'].errors?.['required']">Date is required</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 form-group mb-3">
+              <label class="font-weight-bold text-secondary">Resort Name</label>
+              <input type="text" formControlName="resort" class="form-control bg-light" [ngClass]="{ 'is-invalid': submitted && f['resort'].errors }">
+              <div *ngIf="submitted && f['resort'].errors" class="invalid-feedback">
+                <div *ngIf="f['resort'].errors?.['required']">Resort is required</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 form-group mb-3">
+              <label class="font-weight-bold text-secondary">Price Per Person</label>
+              <input type="text" formControlName="perPerson" class="form-control bg-light" [ngClass]="{ 'is-invalid': submitted && f['perPerson'].errors }">
+              <div *ngIf="submitted && f['perPerson'].errors" class="invalid-feedback">
+                <div *ngIf="f['perPerson'].errors?.['required']">Price is required</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label class="font-weight-bold text-secondary">Image File Name</label>
+            <input type="text" formControlName="image" class="form-control bg-light" [ngClass]="{ 'is-invalid': submitted && f['image'].errors }">
+            <div *ngIf="submitted && f['image'].errors" class="invalid-feedback">
+              <div *ngIf="f['image'].errors?.['required']">Image Name is required</div>
+            </div>
+          </div>
+
+          <div class="form-group mb-4">
+            <label class="font-weight-bold text-secondary">Description</label>
+            <textarea formControlName="description" class="form-control bg-light" rows="5" [ngClass]="{ 'is-invalid': submitted && f['description'].errors }"></textarea>
+            <div *ngIf="submitted && f['description'].errors" class="invalid-feedback">
+              <div *ngIf="f['description'].errors?.['required']">Description is required</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 font-weight-bold shadow-sm py-2">&#9998; Update Trip</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
